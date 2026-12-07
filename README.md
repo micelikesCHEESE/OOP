@@ -126,8 +126,8 @@ cleaner.add_operation(LowercaseColumns())
 ## Project Structure
 
 ```
-moppy/
-├── moppy/
+oop/
+├── data_cleaning/
 │   ├── __init__.py
 │   ├── data_cleaner.py
 │   ├── cleaning_operation.py
@@ -135,8 +135,9 @@ moppy/
 │   ├── duplicates.py
 │   ├── clean_text.py
 │   └── outliers.py
+├── docs/
+│   ├── G2_DATA_CLEANER_UML.png
 ├── tests/
-├── requirements.txt
 └── README.md
 ```
 
