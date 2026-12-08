@@ -12,6 +12,20 @@ MopPy: an object-oriented Python package that mops up messy pandas DataFrames. H
 
 Every operation follows the same interface (`process(data)`), so they are easy to mix, match, and extend.
 
+---
+
+## Installation
+
+```bash
+git clone https://github.com/<your-username>/moppy.git
+cd moppy
+pip install -r requirements.txt
+```
+
+**Requirements:** Python 3.8+ and `pandas` (plus `numpy` for outlier detection).
+
+---
+
 ## Quick Start
 
 ```python
