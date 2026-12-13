@@ -16,7 +16,7 @@ Every operation follows the same interface (`process(data)`), so they are easy t
 
 ```python
 import pandas as pd
-from moppy import (
+from MopPy import (
     DataCleaner,
     MissingValue,
     Duplicate,
@@ -50,7 +50,7 @@ dupes = DuplicateHandler()
 print(dupes.detect_duplicates(df))   # number of duplicate rows
 df = dupes.remove_duplicates(df)
 
-missing = MissingValueHandler()
+missing = MissingValue()
 print(missing.detect_missing_values(df))   # Series of missing counts per column
 
 outliers = OutlierHandler()
@@ -72,7 +72,7 @@ MopPy is built around a simple composition design:
 DataCleaner  1 ◆────── 0..*  CleaningOperation  «abstract»
                                     ▲
         ┌────────────┬──────────────┼───────────────┐
- MissingValueHandler  DuplicateHandler   CleanText   OutlierHandler
+ MissingValue    Duplicate     CleanText   OutlierHandler
 ```
 
 ### Class reference
