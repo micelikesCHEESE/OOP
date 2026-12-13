@@ -28,8 +28,7 @@ pip install -r requirements.txt
 
 ## Quick Start
 
-```python
-import pandas as pd
+```import pandas as pd
 from moppy import (
     DataCleaner,
     MissingValueHandler,
@@ -40,20 +39,21 @@ from moppy import (
 
 df = pd.read_csv("messy_data.csv")
 
-# 1. Create the cleaner
-cleaner = DataCleaner()
+# 1. Create the cleaner with the operations you want, in order
+cleaner = DataCleaner([
+    CleanText,
+    MissingValueHandler,
+    DuplicateHandler,
+    OutlierHandler,
+])
 
-# 2. Add the operations you want, in order
-cleaner.add_operation(CleanText())
-cleaner.add_operation(MissingValueHandler())
-cleaner.add_operation(DuplicateHandler())
-cleaner.add_operation(OutlierHandler())
-
-# 3. Mop it up!
+# 2. Mop it up!
 clean_df = cleaner.clean_dataset(df)
 
 print(len(cleaner))   # number of operations in the pipeline
 ```
+
+---
 
 ### Using a single operation
 
