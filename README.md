@@ -28,7 +28,8 @@ pip install -r requirements.txt
 
 ## Quick Start
 
-```import pandas as pd
+```python
+import pandas as pd
 from MopPy import (
     DataCleaner,
     MissingValue,
@@ -86,7 +87,7 @@ MopPy is built around a simple composition design:
 DataCleaner  1 ◆────── 0..*  CleaningOperation  «abstract»
                                     ▲
         ┌────────────┬──────────────┼───────────────┐
- MissingValue  Duplicate   CleanText   OutlierHandler
+ MissingValue    Duplicate     CleanText   OutlierHandler
 ```
 
 ### Class reference
