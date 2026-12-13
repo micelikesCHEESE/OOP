@@ -18,8 +18,8 @@ Every operation follows the same interface (`process(data)`), so they are easy t
 import pandas as pd
 from moppy import (
     DataCleaner,
-    MissingValueHandler,
-    DuplicateHandler,
+    MissingValue,
+    Duplicate,
     CleanText,
     OutlierHandler,
 )
