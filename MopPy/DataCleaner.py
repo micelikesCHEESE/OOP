@@ -1,6 +1,9 @@
 """Runs a list of cleaning operations on a dataset."""
 
 from .CleaningOperation import CleaningOperation
+from .MissingValue import MissingValue
+from .Duplicate import Duplicate
+from .CleanText import CleanText
 
 
 class DataCleaner:
