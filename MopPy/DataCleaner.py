@@ -1,6 +1,6 @@
 """Runs a list of cleaning operations on a dataset."""
 
-from .cleaning_operation import CleaningOperation
+from .CleaningOperation import CleaningOperation
 
 
 class DataCleaner:
