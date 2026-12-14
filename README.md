@@ -12,45 +12,60 @@ MopPy: an object-oriented Python package that mops up messy pandas DataFrames. H
 
 Every operation follows the same interface (`process(data)`), so they are easy to mix, match, and extend.
 
+---
+
+## Installation
+
+```bash
+git clone https://github.com/<your-username>/moppy.git
+cd moppy
+pip install -r requirements.txt
+```
+
+**Requirements:** Python 3.8+ and `pandas` (plus `numpy` for outlier detection).
+
+---
+
 ## Quick Start
 
 ```python
 import pandas as pd
-from moppy import (
+from MopPy import (
     DataCleaner,
-    MissingValueHandler,
-    DuplicateHandler,
+    MissingValue,
+    Duplicate,
     CleanText,
     OutlierHandler,
 )
 
 df = pd.read_csv("messy_data.csv")
 
-# 1. Create the cleaner
-cleaner = DataCleaner()
+# 1. Create the cleaner with the operations you want, in order
+cleaner = DataCleaner([
+    CleanText,
+    MissingValue,
+    Duplicate,
+    OutlierHandler,
+])
 
-# 2. Add the operations you want, in order
-cleaner.add_operation(CleanText())
-cleaner.add_operation(MissingValueHandler())
-cleaner.add_operation(DuplicateHandler())
-cleaner.add_operation(OutlierHandler())
-
-# 3. Mop it up!
+# 2. Mop it up!
 clean_df = cleaner.clean_dataset(df)
 
 print(len(cleaner))   # number of operations in the pipeline
 ```
+
+---
 
 ### Using a single operation
 
 Each operation also works on its own:
 
 ```python
-dupes = DuplicateHandler()
+dupes = Duplicate()
 print(dupes.detect_duplicates(df))   # number of duplicate rows
 df = dupes.remove_duplicates(df)
 
-missing = MissingValueHandler()
+missing = MissingValue()
 print(missing.detect_missing_values(df))   # Series of missing counts per column
 
 outliers = OutlierHandler()
@@ -66,13 +81,13 @@ MopPy is built around a simple composition design:
 
 - **`DataCleaner`** is the pipeline. It holds a list of cleaning operations and runs them in order on your dataset.
 - **`CleaningOperation`** is an abstract base class. Every cleaning operation inherits from it and implements `process(data)`.
-- Each concrete operation (`MissingValueHandler`, `DuplicateHandler`, `CleanText`, `OutlierHandler`) is one small, focused cleaning step.
+- Each concrete operation (`MissingValue`, `Duplicate`, `CleanText`, `OutlierHandler`) is one small, focused cleaning step.
 
 ```
 DataCleaner  1 ◆────── 0..*  CleaningOperation  «abstract»
                                     ▲
         ┌────────────┬──────────────┼───────────────┐
- MissingValueHandler  DuplicateHandler   CleanText   OutlierHandler
+ MissingValue    Duplicate     CleanText   OutlierHandler
 ```
 
 ### Class reference
@@ -98,8 +113,8 @@ DataCleaner  1 ◆────── 0..*  CleaningOperation  «abstract»
 
 | Class | Methods |
 |---|---|
-| `MissingValueHandler` | `detect_missing_values(data)`, `process(data)` |
-| `DuplicateHandler` | `detect_duplicates(data)`, `remove_duplicates(data)`, `process(data)` |
+| `MissingValue` | `detect_missing_values(data)`, `process(data)` |
+| `Duplicate` | `detect_duplicates(data)`, `remove_duplicates(data)`, `process(data)` |
 | `CleanText` | `remove_extra_spaces(data)`, `process(data)` |
 | `OutlierHandler` | `detect_outliers(df, method)`, `handle_outliers(df, method, action)`, `process(data)` |
 
@@ -110,7 +125,7 @@ DataCleaner  1 ◆────── 0..*  CleaningOperation  «abstract»
 Need a new kind of cleanup? Subclass `CleaningOperation` and implement `process`:
 
 ```python
-from moppy import CleaningOperation
+from MopPy import CleaningOperation
 
 class LowercaseColumns(CleaningOperation):
     def process(self, data):
@@ -127,8 +142,7 @@ cleaner.add_operation(LowercaseColumns())
 
 ```
 oop/
-├── data_cleaning/
-│   ├── __init__.py
+├── MopPy/
 │   ├── data_cleaner.py
 │   ├── cleaning_operation.py
 │   ├── missing_values.py
@@ -138,6 +152,12 @@ oop/
 ├── docs/
 │   ├── G2_DATA_CLEANER_UML.png
 ├── tests/
+│   ├── test_CleaningOperation.py
+│   ├── test_DataCleaner.py
+│   ├── test_DataText.py
+│   ├── test_Duplicate.py
+│   ├── test_MissingValue.py
+│   ├── test_OutlierHandler.py
 └── README.md
 ```
 
