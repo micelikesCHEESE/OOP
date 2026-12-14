@@ -1,6 +1,6 @@
 """Handles duplicate rows in a list of row dictionaries."""
 
-from CleaningOperation import CleaningOperation
+from .CleaningOperation import CleaningOperation
 
 
 def get_columns(data):

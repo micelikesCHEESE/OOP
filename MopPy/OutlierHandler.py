@@ -1,4 +1,6 @@
-from CleaningOperation import CleaningOperation
+"""Finds and handles outliers in the number columns of a list of row dictionaries."""
+
+from .CleaningOperation import CleaningOperation
 
 
 def is_missing(value):

@@ -1,6 +1,6 @@
 """Handles missing values in a list of row dictionaries."""
 
-from CleaningOperation import CleaningOperation
+from .CleaningOperation import CleaningOperation
 
 
 def is_missing(value):
