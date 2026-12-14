@@ -143,7 +143,6 @@ cleaner.add_operation(LowercaseColumns())
 ```
 oop/
 ├── MopPy/
-│   ├── __init__.py
 │   ├── data_cleaner.py
 │   ├── cleaning_operation.py
 │   ├── missing_values.py
@@ -153,6 +152,12 @@ oop/
 ├── docs/
 │   ├── G2_DATA_CLEANER_UML.png
 ├── tests/
+│   ├── test_CleaningOperation.py
+│   ├── test_DataCleaner.py
+│   ├── test_DataText.py
+│   ├── test_Duplicate.py
+│   ├── test_MissingValue.py
+│   ├── test_OutlierHandler.py
 └── README.md
 ```
 
