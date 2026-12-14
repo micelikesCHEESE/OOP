@@ -141,7 +141,7 @@ cleaner.add_operation(LowercaseColumns())
 ## Project Structure
 
 ```
-oop/
+OOP/
 ├── MopPy/
 │   ├── data_cleaner.py
 │   ├── cleaning_operation.py
