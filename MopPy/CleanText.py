@@ -1,4 +1,4 @@
-from CleaningOperation import CleaningOperation
+from .CleaningOperation import CleaningOperation
 
 
 class CleanText(CleaningOperation):
