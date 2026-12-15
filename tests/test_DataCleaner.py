@@ -1,11 +1,12 @@
+"""Tests for DataCleaner. Run with: python -m unittest test_DataCleaner -v"""
+
 import unittest
 
-from MopPY import (
-    DataCleaner,
-    MissingValue,
-    Duplicate,
-    CleanText,
-)
+from MopPy.DataCleaner import DataCleaner
+from MopPy.MissingValue import MissingValue
+from MopPy.Duplicate import Duplicate
+from MopPy.CleanText import CleanText
+
 
 class TestDataCleaner(unittest.TestCase):
     """Tests for DataCleaner."""
@@ -39,6 +40,40 @@ class TestDataCleaner(unittest.TestCase):
             {'name': 'Bob', 'age': None},
         ]
         self.assertEqual(self.cleaner.clean_dataset(data), [{'name': 'Ann', 'age': 1}])
+
+    def test_start_with_list_of_classes(self):
+        cleaner = DataCleaner([CleanText, MissingValue, Duplicate])
+        self.assertEqual(len(cleaner), 3)
+        self.assertEqual(cleaner.operations[0], CleanText())
+
+    def test_start_with_list_of_objects(self):
+        cleaner = DataCleaner([CleanText(), MissingValue()])
+        self.assertEqual(len(cleaner), 2)
+
+    def test_start_with_mixed_list(self):
+        cleaner = DataCleaner([CleanText, MissingValue()])
+        self.assertEqual(len(cleaner), 2)
+
+    def test_start_with_bad_item_in_list(self):
+        with self.assertRaises(TypeError):
+            DataCleaner([CleanText, 'not an operation'])
+
+    def test_start_with_class_that_is_not_an_operation(self):
+        with self.assertRaises(TypeError):
+            DataCleaner([int])
+
+    def test_add_operation_accepts_a_class(self):
+        self.cleaner.add_operation(Duplicate)
+        self.assertEqual(self.cleaner.operations[0], Duplicate())
+
+    def test_clean_dataset_with_list_of_classes(self):
+        cleaner = DataCleaner([CleanText, MissingValue, Duplicate])
+        data = [
+            {'name': ' Ann ', 'age': 1},
+            {'name': 'Ann', 'age': 1},
+            {'name': 'Bob', 'age': None},
+        ]
+        self.assertEqual(cleaner.clean_dataset(data), [{'name': 'Ann', 'age': 1}])
 
     def test_clean_dataset_with_no_operations(self):
         data = [{'a': 1}]
