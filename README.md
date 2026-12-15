@@ -17,9 +17,7 @@ Every operation follows the same interface (`process(data)`), so they are easy t
 ## Installation
 
 ```bash
-git clone https://github.com/<your-username>/moppy.git
-cd moppy
-pip install -r requirements.txt
+pip install MopPy
 ```
 
 **Requirements:** Python 3.6+
