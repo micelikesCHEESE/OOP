@@ -7,7 +7,7 @@ from setuptools import find_packages, setup
 README = (Path(__file__).parent / "README.md").read_text(encoding="utf-8")
 
 setup(
-    name="moppy",
+    name="moppy-data-cleaning",
     version="0.1.0",
     description="A Python data cleaning package.",
     long_description=README,
@@ -15,8 +15,8 @@ setup(
     author="DS2A G-2",
     url="https://github.com/micelikesCHEESE/OOP",
     license="MIT",
-    packages=find_packages(include=["data_cleaning", "data_cleaning.*"]),
-    python_requires=">=3.6",
+    packages=find_packages(include=["MopPy", "MopPy.*"]),
+    python_requires=">=3.8",
     install_requires=[],
     classifiers=[
         "Development Status :: 3 - Alpha",
