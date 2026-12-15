@@ -17,7 +17,7 @@ Every operation follows the same interface (`process(data)`), so they are easy t
 ## Installation
 
 ```bash
-pip install MopPy
+python -m pip install moppy-data-cleaning
 ```
 
 **Requirements:** Python 3.6+
