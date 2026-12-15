@@ -22,7 +22,7 @@ cd moppy
 pip install -r requirements.txt
 ```
 
-**Requirements:** Python 3.8+ and `pandas` (plus `numpy` for outlier detection).
+**Requirements:** Python 3.6+
 
 ---
 
