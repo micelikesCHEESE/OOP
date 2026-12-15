@@ -12,7 +12,7 @@ setup(
     description="A Python data cleaning package.",
     long_description=README,
     long_description_content_type="text/markdown",
-    author="Group G-2",
+    author="DS2A G-2",
     url="https://github.com/micelikesCHEESE/OOP",
     license="MIT",
     packages=find_packages(include=["data_cleaning", "data_cleaning.*"]),
