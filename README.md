@@ -148,16 +148,17 @@ OOP/
 │   ├── MissingValue.py
 │   ├── Duplicate.py
 │   ├── CleanText.py
-│   └── OutlierHandler.py
+│   ├── OutlierHandler.py
+│   └── __init__.py
 ├── docs/
-│   ├── G2_DATA_CLEANER_UML.png
+│   └── G2_DATA_CLEANER_UML.png
 ├── tests/
 │   ├── test_CleaningOperation.py
 │   ├── test_DataCleaner.py
 │   ├── test_DataText.py
 │   ├── test_Duplicate.py
 │   ├── test_MissingValue.py
-│   ├── test_OutlierHandler.py
+│   └── test_OutlierHandler.py
 ├── LICENSE.md
 └── README.md
 ```
